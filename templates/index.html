@@ -1,0 +1,110 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<!-- TOP CARDS -->
+<div class="row text-center mb-4">
+
+<div class="col-md-4">
+<div class="card shadow p-3">
+<h6>Total Balance</h6>
+<h3>₹{{total}}</h3>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card shadow p-3">
+<h6>Today Spend</h6>
+<h3>₹{{daily_total}}</h3>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card shadow p-3">
+<h6>Top Category</h6>
+<h3>{{top_category}}</h3>
+</div>
+</div>
+
+</div>
+
+<!-- ACTION BAR -->
+<div class="card shadow p-3 mb-4">
+<div class="d-flex justify-content-between align-items-center">
+<h5>Expense Dashboard</h5>
+<a href="/add" class="btn btn-primary">➕ Add Expense</a>
+</div>
+
+{% if alert %}
+<div class="alert alert-danger mt-3 text-center">
+⚠ Budget Exceeded!
+</div>
+{% endif %}
+
+</div>
+
+<!-- TABLE -->
+<div class="card shadow p-4 mb-4">
+
+<table class="table table-hover">
+<thead class="table-dark">
+<tr>
+<th>Date</th>
+<th>Description</th>
+<th>Category</th>
+<th>Amount</th>
+</tr>
+</thead>
+
+<tbody>
+{% for row in data %}
+<tr>
+<td>{{row[2]}}</td>
+<td>{{row[3]}}</td>
+<td>{{row[4]}}</td>
+<td>₹{{row[5]}}</td>
+</tr>
+{% endfor %}
+</tbody>
+
+</table>
+
+</div>
+
+<!-- SUMMARY -->
+<div class="card shadow p-4 mb-4">
+<h4>📊 Spending Summary</h4>
+
+<ul class="list-group">
+{% for key,value in summary.items() %}
+<li class="list-group-item d-flex justify-content-between">
+{{key}} <span>₹{{value}}</span>
+</li>
+{% endfor %}
+</ul>
+
+</div>
+
+<!-- CHART -->
+<h4 class="text-center">📈 Expense Breakdown</h4>
+
+<canvas id="chart" style="max-width:400px;margin:auto;"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const categories = JSON.parse('{{ summary | tojson | safe }}');
+
+new Chart(document.getElementById('chart'), {
+    type: 'doughnut',
+    data: {
+        labels: Object.keys(categories),
+        datasets: [{
+            data: Object.values(categories),
+            backgroundColor: ['#28a745','#ffc107','#dc3545','#007bff']
+        }]
+    }
+});
+</script>
+
+{% endblock %}

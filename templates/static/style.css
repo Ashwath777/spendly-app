@@ -1,0 +1,22 @@
+body {
+    background: linear-gradient(135deg, #1e1e2f, #2c3e50);
+    font-family: 'Poppins', sans-serif;
+    color: white;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 20px;
+    color: white;
+}
+
+.btn-primary {
+    background: linear-gradient(45deg, #ff7e5f, #feb47b);
+    border: none;
+}
+
+h4, h5 {
+    color: #fff;
+}
